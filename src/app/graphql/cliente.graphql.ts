@@ -28,9 +28,9 @@ export const GET_CLIENTE_BY_ID = gql`
   }
 `;
 
-export const CREATE_CLIENTE = gql`
-  mutation CreateCliente($input: InputCliente!) {
-    createCliente(inputCliente: $input) {
+export const SAVE_CLIENTE = gql`
+  mutation SaveCliente($input: InputCliente!) {
+    saveCliente(inputCliente: $input) {
       id
       nombre
       apellido
@@ -64,7 +64,7 @@ export const DELETE_CLIENTE = gql`
   }
 `;
 
-export const GET_USUARIOS_PAGINADOS = gql`
+export const GET_CLIENTES_PAGINADOS = gql`
   query GetClientesPaginated($page: Int!, $size: Int!, $search: String) {
     findClientesPaginated(page: $page, size: $size, search: $search) {
       items {

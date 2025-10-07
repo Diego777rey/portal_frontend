@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { InputCliente } from '../../components/input.cliente';
+import { ClienteService } from '../../components/cliente.service';
 
 @Component({
   selector: 'app-cliente',
@@ -11,7 +13,7 @@ export class ClienteComponent implements OnInit {
   invoiceForm!: FormGroup;
   isLoading = false;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private clienteService: ClienteService) {}
 
   ngOnInit(): void {
     this.invoiceForm = this.fb.group({
@@ -33,11 +35,26 @@ export class ClienteComponent implements OnInit {
 
     this.isLoading = true;
 
-    // Simula envío de datos
-    setTimeout(() => {
-      console.log('Formulario enviado', this.invoiceForm.value);
-      this.isLoading = false;
-      // Aquí podrías redirigir al dashboard o a otra ruta
-    }, 1500);
+    // Mapear los datos del formulario a InputCliente
+    const nuevoCliente: InputCliente = {
+      nombre: this.invoiceForm.value.nombres,
+      apellido: this.invoiceForm.value.apellidos,
+      email: this.invoiceForm.value.correo,
+      telefono: this.invoiceForm.value.celular,
+      documento: this.invoiceForm.value.documento,
+      direccion: this.invoiceForm.value.direccion
+    };
+
+    this.clienteService.create(nuevoCliente).subscribe({
+      next: (res) => {
+        console.log('Cliente creado', res);
+        this.isLoading = false;
+        this.invoiceForm.reset();
+      },
+      error: (err) => {
+        console.error('Error al crear cliente', err);
+        this.isLoading = false;
+      }
+    });
   }
 }
