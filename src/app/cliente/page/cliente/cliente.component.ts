@@ -57,4 +57,15 @@ export class ClienteComponent implements OnInit {
       }
     });
   }
+
+  nuevo(): void {
+    this.invoiceForm.reset();
+    this.invoiceForm.patchValue({
+      aceptaTerminos: false
+    });
+  }
+
+  cancelar(): void {
+    this.nuevo();
+  }
 }

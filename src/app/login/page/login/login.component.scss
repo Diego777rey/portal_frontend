@@ -14,6 +14,7 @@ $card-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     padding: 2rem;
     border-radius: 12px;
     box-shadow: $card-shadow;
+    background-color: #ffffff;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 
     &:hover {
@@ -26,6 +27,20 @@ $card-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
       font-size: 1.6rem;
       font-weight: 600;
       margin-bottom: 1rem;
+    }
+
+    .login-image {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+
+      .logo-image {
+        max-width: 120px;
+        max-height: 120px;
+        width: auto;
+        height: auto;
+        border-radius: 8px;
+      }
     }
 
     .login-form {
@@ -42,6 +57,9 @@ $card-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 
         input {
           padding-left: 8px;
+          line-height: 1.5;
+          padding-top: 16px;
+          padding-bottom: 16px;
         }
       }
 

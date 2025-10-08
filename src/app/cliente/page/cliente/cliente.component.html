@@ -1,55 +1,35 @@
-<div class="invoice-portal-container">
-  <!-- Header Section -->
-  <div class="header-section">
-    <div class="welcome-text"><h1>¡Bienvenido!</h1></div>
-    <div class="company-logo">
-      <!-- Puedes agregar tu logo aquí -->
-    </div>
-    <div class="tagline">
-      <span>Realiza tus pedidos</span>
-      <span class="highlight">¡Es fácil y rápido!</span>
-    </div>
-    <div class="wifi-icons">
-      <mat-icon class="wifi-icon">wifi</mat-icon>
-      <mat-icon class="wifi-icon">wifi</mat-icon>
-      <mat-icon class="wifi-icon">wifi</mat-icon>
-    </div>
+<div class="container">
+
+  <!-- Encabezado con íconos de Wi-Fi -->
+  <div class="header">
+    <mat-icon color="primary" class="wifi-icon">wifi</mat-icon>
+    <h2>Conectarme a la red</h2>
+    <mat-icon color="primary" class="wifi-icon">wifi</mat-icon>
   </div>
 
-  <!-- Form Section -->
-  <div class="form-section">
-    <div class="form-header">
-      <mat-icon class="form-icon">person_add</mat-icon>
-      <p>Para conectarte a la red, completa los siguientes datos:</p>
-    </div>
+  <!-- Formulario -->
+  <form [formGroup]="invoiceForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
 
-    <form [formGroup]="invoiceForm" (ngSubmit)="onSubmit()" class="invoice-form">
-
-      <!-- Nombres -->
+    <div class="row-fields">
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Nombres Completos</mat-label>
-        <input matInput formControlName="nombres" placeholder="Ingresa tus nombres completos">
-        <mat-icon matSuffix>person</mat-icon>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput type="text" formControlName="nombres" placeholder="Nombres Completos*">
         <mat-error *ngIf="invoiceForm.get('nombres')?.hasError('required')">
           Los nombres son obligatorios
         </mat-error>
       </mat-form-field>
 
-      <!-- Apellidos -->
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Apellidos</mat-label>
-        <input matInput formControlName="apellidos" placeholder="Ingresa tus apellidos">
-        <mat-icon matSuffix>person_outline</mat-icon>
+        <mat-icon matPrefix>person_outline</mat-icon>
+        <input matInput type="text" formControlName="apellidos" placeholder="Apellidos*">
         <mat-error *ngIf="invoiceForm.get('apellidos')?.hasError('required')">
           Los apellidos son obligatorios
         </mat-error>
       </mat-form-field>
 
-      <!-- Correo -->
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Correo Electrónico</mat-label>
-        <input matInput type="email" formControlName="correo" placeholder="ejemplo@correo.com">
-        <mat-icon matSuffix>email</mat-icon>
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput type="email" formControlName="correo" placeholder="Correo Electrónico*">
         <mat-error *ngIf="invoiceForm.get('correo')?.hasError('required')">
           El correo es obligatorio
         </mat-error>
@@ -58,67 +38,53 @@
         </mat-error>
       </mat-form-field>
 
-      <!-- Celular -->
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Número de Celular</mat-label>
-        <input matInput formControlName="celular" placeholder="+57 300 123 4567">
-        <mat-icon matSuffix>phone</mat-icon>
+        <mat-icon matPrefix>phone</mat-icon>
+        <input matInput type="text" formControlName="celular" placeholder="Número de Celular*">
         <mat-error *ngIf="invoiceForm.get('celular')?.hasError('required')">
           El número de celular es obligatorio
         </mat-error>
       </mat-form-field>
 
-      <!-- Documento -->
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Número de Documento</mat-label>
-        <input matInput formControlName="documento" placeholder="Cédula, NIT o Pasaporte">
-        <mat-icon matSuffix>badge</mat-icon>
+        <mat-icon matPrefix>badge</mat-icon>
+        <input matInput type="text" formControlName="documento" placeholder="Número de Documento*">
         <mat-error *ngIf="invoiceForm.get('documento')?.hasError('required')">
           El documento es obligatorio
         </mat-error>
       </mat-form-field>
 
-      <!-- Dirección -->
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Dirección</mat-label>
-        <textarea matInput formControlName="direccion" placeholder="Calle, número, ciudad" rows="3"></textarea>
-        <mat-icon matSuffix>location_on</mat-icon>
+        <mat-icon matPrefix>location_on</mat-icon>
+        <textarea matInput formControlName="direccion" placeholder="Dirección*" rows="3"></textarea>
         <mat-error *ngIf="invoiceForm.get('direccion')?.hasError('required')">
           La dirección es obligatoria
         </mat-error>
       </mat-form-field>
 
-      <!-- Términos -->
-      <mat-checkbox formControlName="aceptaTerminos" class="terms-checkbox">
+      <mat-checkbox formControlName="aceptaTerminos">
         He leído y acepto los 
         <a href="#" class="terms-link">Términos del Servicio</a> 
         y las 
         <a href="#" class="terms-link">Políticas de Tratamiento de Datos Personales</a>
       </mat-checkbox>
-      <mat-error *ngIf="invoiceForm.get('aceptaTerminos')?.hasError('required')" class="terms-error">
+      <mat-error *ngIf="invoiceForm.get('aceptaTerminos')?.hasError('required')">
         Debes aceptar los términos y condiciones
       </mat-error>
-
-      <!-- Botón Submit -->
-      <button mat-raised-button 
-              type="submit" 
-              class="submit-button"
-              [disabled]="invoiceForm.invalid || isLoading"
-              color="accent">
-        <mat-icon *ngIf="!isLoading">wifi</mat-icon>
-        <mat-spinner *ngIf="isLoading" diameter="20" class="button-spinner"></mat-spinner>
-        {{ isLoading ? 'Procesando...' : 'Conectarme' }}
-      </button>
-    </form>
-  </div>
-
-  <!-- Footer -->
-  <div class="footer-section">
-    <div class="footer-content">
-      <div class="company-brand">
-        <mat-icon class="brand-icon">account_balance</mat-icon>
-        <span class="brand-text">Pildoras Informaticas</span>
-      </div>
     </div>
+
+    <!-- Botón principal -->
+    <button mat-raised-button color="primary" type="submit"
+            [disabled]="invoiceForm.invalid || isLoading">
+      <mat-icon>wifi</mat-icon>
+      {{ isLoading ? 'Conectando...' : 'Conectarme a la red' }}
+    </button>
+
+  </form>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Registrando cliente...</p>
   </div>
 </div>
